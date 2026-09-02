@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DAVID AI — The Deck</title>
+<meta name="description" content="DAVID AI. Applied AI for the operators who build the real economy. Seed round, 2026.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/david.css">
+<style>
+  .dk-nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,10,11,0.86);backdrop-filter:blur(14px);border-bottom:var(--rule)}
+  .dk-nav-in{max-width:1180px;margin:0 auto;padding:16px clamp(20px,5vw,56px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .dk-mark{font-family:var(--serif);font-size:20px;text-decoration:none}
+  .dk-mark i{font-style:italic}
+  .dk-mark s{text-decoration:none;font-family:var(--inscribe);font-size:12px;letter-spacing:0.2em;color:var(--red);margin-left:7px;vertical-align:2px}
+
+  .dk-slide{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:clamp(88px,12vh,140px) 0 clamp(56px,9vh,104px);border-bottom:var(--rule)}
+  .dk-slide:last-of-type{border-bottom:0}
+  .dk-num{display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(24px,4vh,42px)}
+  .dk-num em{font-family:var(--inscribe);font-style:normal;font-size:13px;letter-spacing:0.24em;color:var(--red)}
+  .dk-h{font-family:var(--serif);font-weight:300;font-size:clamp(34px,5.4vw,68px);line-height:1.06;letter-spacing:-0.02em;max-width:17ch}
+  .dk-h i{font-style:italic}
+  .dk-sub{max-width:62ch;margin-top:clamp(20px,3vh,32px);font-size:clamp(16px,1.5vw,19px);line-height:1.62;color:var(--ink-2)}
+
+  .dk-grid{display:grid;gap:1px;background:rgba(244,241,236,0.10);border:var(--rule);margin-top:clamp(32px,5vh,52px)}
+  .dk-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .dk-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .dk-4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .dk-cell{background:var(--obsidian);padding:clamp(22px,3vw,32px)}
+  .dk-cell h3{font-family:var(--sans);font-weight:600;font-size:19px;letter-spacing:-0.01em;margin:12px 0 10px}
+  .dk-cell p{font-size:14.5px;line-height:1.62;color:var(--ink-3)}
+  .dk-rn{font-family:var(--inscribe);font-size:12px;letter-spacing:0.24em;color:var(--stone-dim)}
+
+  .dk-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:36px 44px;margin-top:clamp(32px,5vh,52px)}
+  .dk-fig-v{font-family:var(--sans);font-weight:600;font-size:clamp(38px,5vw,58px);letter-spacing:-0.035em;line-height:1}
+  .dk-fig-l{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-3);margin-top:12px}
+  .dk-fig-n{font-family:var(--mono);font-size:11px;color:var(--ink-4);margin-top:5px}
+
+  .dk-list{margin-top:clamp(26px,4vh,40px);max-width:70ch}
+  .dk-li{display:flex;gap:22px;padding:20px 0;border-top:var(--rule);align-items:baseline}
+  .dk-li:last-child{border-bottom:var(--rule)}
+  .dk-li-k{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--stone-dim);flex:none;width:34px;padding-top:3px}
+  .dk-li-b strong{display:block;font-weight:600;font-size:17px;letter-spacing:-0.01em;margin-bottom:6px}
+  .dk-li-b span{font-size:14.5px;line-height:1.6;color:var(--ink-3)}
+
+  .dk-quote{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(21px,2.6vw,30px);line-height:1.38;color:var(--ink-2);max-width:26ch}
+
+  /* placeholder — every unconfirmed claim wears this */
+  .pl{color:var(--bronze);border-bottom:1px dotted rgba(166,124,82,0.55);font-style:normal}
+
+  .dk-note{margin-top:clamp(28px,4vh,44px);padding-top:20px;border-top:var(--rule);font-family:var(--mono);font-size:11px;line-height:2;letter-spacing:0.04em;color:var(--ink-4);max-width:72ch}
+
+  .dk-cover{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(96px,14vh,150px) 0 clamp(40px,6vh,64px)}
+  .dk-cover-foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end;padding-top:34px;border-top:var(--rule-strong)}
+</style>
+</head>
+<body>
+
+<nav class="dk-nav">
+  <div class="dk-nav-in">
+    <a class="dk-mark" href="https://getdavid.ai/">D<i>a</i>vid<s>AI</s></a>
+    <div style="display:flex;gap:24px;flex-wrap:wrap">
+      <a class="d-link" href="./live.html">Live numbers</a>
+      <a class="d-link" href="mailto:brandon@getdavid.ai">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="d-wrap">
+
+  <!-- ============ COVER ============ -->
+  <section class="dk-cover">
+    <div>
+      <p class="d-eyebrow">Seed &middot; Volume I &middot; MMXXVI</p>
+      <h1 class="d-display" style="margin-top:clamp(36px,7vh,72px);max-width:11ch">Beat<br>your <span class="d-em">Goliath.</span></h1>
+      <p class="d-lead" style="margin-top:36px;max-width:44ch;color:var(--ink-3)">
+        DAVID AI is an applied-AI house. We embed working production systems into real
+        businesses &mdash; and we ship them in three weeks, not three quarters.
+      </p>
+    </div>
+    <div class="dk-cover-foot">
+      <div>
+        <p class="d-caption">Foundation AI LLC d/b/a DAVID AI</p>
+        <p class="d-caption" style="margin-top:6px">Provo &middot; Utah</p>
+      </div>
+      <div style="text-align:right">
+        <p class="d-caption">Raising</p>
+        <p class="d-lead" style="margin-top:8px">$5M &middot; <span class="pl">$40M post</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 01 THESIS ============ -->
+  <section class="dk-slide">
+    <div class="dk-num"><em>I</em><span class="d-eyebrow">The thesis</span></div>
+    <h2 class="dk-h">AI is not a feature.<br>It is a <i>tool</i> &mdash; and tools are judged by the work they finish.</h2>
+    <p class="dk-sub">
+      Every mid-market operator in America has now sat through the same demo. Almost none of them
+      have a production system running. The gap between &ldquo;we&rsquo;re exploring AI&rdquo; and
+      &ldquo;AI does our intake&rdquo; is not a model problem. It is an implementation problem, and
+      implementation is a craft business that nobody has industrialised.
+    </p>
+    <p class="dk-sub">
+      DAVID industrialises it. We take the measurement, cut the system, and stay until it works.
+      What starts as a bespoke deployment becomes a repeatable one, and the repeatable part becomes
+      the product.
+    </p>
+  </section>
+
+  <!-- ============ 02 WHAT WE SHIP ============ -->
+  <section class="dk-slide">
+    <div class="dk-num"><em>II</em><span class="d-eyebrow">The practice</span></div>
+    <h2 class="dk-h">You don&rsquo;t pick a package off a menu. <i>You take the measurement, choose a stone.</i></h2>
+    <div class="dk-grid dk-4">
+      <div class="dk-cell">
+        <span class="dk-rn">I</span>
+        <h3>The Fitting</h3>
+        <p>A paid, structured diagnostic. Revenue on the first engagement, and the qualification step that makes every downstream deployment cheaper.</p>
+      </div>
+      <div class="dk-cell">
+        <span class="dk-rn">II</span>
+        <h3>The Deployment</h3>
+        <p>Production systems in operations, intake, quoting, scheduling and knowledge work. Three weeks from kickoff to live.</p>
+      </div>
+      <div class="dk-cell">
+        <span class="dk-rn">III</span>
+        <h3>The Pod</h3>
+        <p>A senior pod embedded inside the client&rsquo;s org. Recurring by construction, and the channel through which DAVID OS lands.</p>
+      </div>
+      <div class="dk-cell">
+        <span class="dk-rn">IV</span>
+        <h3>DAVID OS</h3>
+        <p>The platform underneath every deployment, shipped white-label. Clients never see DAVID. This is the line that compounds.</p>
+      </div>
+    </div>
+    <p class="dk-note">
+      The strategic point of the four lines: I and II buy the right to run III, and III is how IV
+      gets distributed. Services are not the business we are asking you to underwrite &mdash; they
+      are the acquisition channel for the business we are.
+    </p>
+  </section>
+
+  <!-- ============ 03 TRACTION ============ -->
+  <section class="dk-slide">
+    <div class="dk-num"><em>III</em><span class="d-eyebrow">Traction</span></div>
+    <h2 class="dk-h">Five months. <span class="d-em">Zero</span> go-to-market.</h2>
+    <div class="dk-figs">
+      <div>
+        <div class="dk-fig-v">$150K</div>
+        <div class="dk-fig-l">MRR</div>
+        <div class="dk-fig-n">Current month</div>
+      </div>
+      <div>
+        <div class="dk-fig-v">$1.8M</div>
+        <div class="dk-fig-l">ARR run-rate</div>
+        <div class="dk-fig-n">MRR &times; 12</div>
+      </div>
+      <div>
+        <div class="dk-fig-v">5</div>
+        <div class="dk-fig-l">Months since launch</div>
+        <div class="dk-fig-n">First revenue April 2026</div>
+      </div>
+      <div>
+        <div class="dk-fig-v pl">&mdash;%</div>
+        <div class="dk-fig-l">MoM growth, 3-mo avg</div>
+        <div class="dk-fig-n">Confirm from the series</div>
+      </div>
+    </div>
+    <p class="dk-sub">
+      No outbound team. No paid acquisition. No sales hires. Every dollar of the first $1.8M came
+      from inbound, founder network, and referral out of delivered work. The go-to-market motion
+      described in section VI has not started.
+    </p>
+    <p class="dk-note">
+      Live figures, updated from source, are published at <a class="d-link" href="./live.html">getdavid.ai/live</a>.
+      That page is the data room. There is no second set of numbers.
+    </p>
+  </section>
+
+  <!-- ============ 04 REVENUE QUALITY ============ -->
+  <section class="dk-slide">
+    <div class="dk-num"><em>IV</em><span class="d-eyebrow">Revenue quality</span></div>
+    <h2 class="dk-h">The number that matters is <i>not</i> the top line.</h2>
+    <p class="dk-sub">
+      Applied-AI shops get discounted because nobody can tell recurring platform revenue from
+      re-sold labour. So we report the split, every month, in public.
+    </p>
+    <div class="dk-figs">
+      <div>
+        <div class="dk-fig-v pl">&mdash;%</div>
+        <div class="dk-fig-l">Recurring share of MRR</div>
+        <div class="dk-fig-n">Contracted, repeating term</div>
+      </div>
+      <div>
+        <div class="dk-fig-v pl">&mdash;%</div>
+        <div class="dk-fig-l">Blended gross margin</div>
+        <div class="dk-fig-n">Software and services</div>
+      </div>
+      <div>
+        <div class="dk-fig-v pl">&mdash;%</div>
+        <div class="dk-fig-l">Largest client, share of MRR</div>
+        <div class="dk-fig-n">Target: under 25%</div>
+      </div>
+      <div>
+        <div class="dk-fig-v pl">&mdash;</div>
+        <div class="dk-fig-l">Active deployments</div>
+        <div class="dk-fig-n">Live production systems</div>
+      </div>
+    </div>
+    <p class="dk-note">
+      On retention: at five months we do not have enough cohorts for net revenue retention to be
+      load-bearing, and we will not present it as though we do. What we have instead is the
+      economic case in section V &mdash; deployments returning six figures a year do not churn.
+    </p>
+  </section>
+
+  <!-- ============ 05 PROOF ============ -->
+  <section class="dk-slide">
+    <div class="dk-num"><em>V</em><span class="d-eyebrow">Proof</span></div>
+    <h2 class="dk-h">Three businesses.<br><i>Three transformations.</i></h2>
+    <div class="dk-grid dk-3">
+      <div class="dk-cell">
+        <div class="dk-fig-v" style="font-size:clamp(30px,3.6vw,42px)">100+ hrs</div>
+        <div class="dk-fig-l">Saved per month</div>
+        <div class="dk-fig-n">~$47K annual savings</div>
+        <p class="dk-quote" style="font-size:17px;margin-top:24px;padding-top:22px;border-top:var(--rule);max-width:none">&ldquo;It is probably saving me an additional 100 hours per month, and it is also something I enjoy.&rdquo;</p>
+      </div>
+      <div class="dk-cell">
+        <div class="dk-fig-v" style="font-size:clamp(30px,3.6vw,42px)">+65%</div>
+        <div class="dk-fig-l">Profit margin</div>
+        <div class="dk-fig-n">3 months &middot; &minus;30% op costs</div>
+        <p class="dk-quote" style="font-size:17px;margin-top:24px;padding-top:22px;border-top:var(--rule);max-width:none">&ldquo;DAVID AI gave our team an Iron Man suit.&rdquo;</p>
+      </div>
+      <div class="dk-cell">
+        <div class="dk-fig-v" style="font-size:clamp(30px,3.6vw,42px)">$1M+</div>
+        <div class="dk-fig-l">Impact</div>
+        <div class="dk-fig-n">15 minutes to deploy</div>
+        <p class="dk-quote" style="font-size:17px;margin-top:24px;padding-top:22px;border-top:var(--rule);max-width:none">&ldquo;15 minutes to deploy. Immediate value.&rdquo;</p>
+      </div>
+    </div>
+    <p class="dk-note">
+      Client names available under NDA. <span class="pl">Add: contract length, expansion within
+      account, and months live for each</span> &mdash; those three fields are what convert a case
+      study into a retention argument.
+    </p>
+  </section>
+
+  <!-- ============ 06 WHY NOW ============ -->
+  <section class="dk-slide">
+    <div class="dk-num"><em>VI</em><span class="d-eyebrow">Why now</span></div>
+    <h2 class="dk-h">The models got good enough. <i>The implementations didn&rsquo;t.</i></h2>
+    <div class="dk-list">
+      <div class="dk-li">
+        <span class="dk-li-k">01</span>
+        <div class="dk-li-b"><strong>OpenAI Select Partner</strong><span>Third-party validation of delivery capability, in a category where every competitor asserts it and nobody can evidence it.</span></div>
+      </div>
+      <div class="dk-li">
+        <span class="dk-li-k">02</span>
+        <div class="dk-li-b"><strong>Capability outran adoption</strong><span>Frontier models cleared the bar for real operational work faster than mid-market companies could absorb them. That delta is the business.</span></div>
+      </div>
+      <div class="dk-li">
+        <span class="dk-li-k">03</span>
+        <div class="dk-li-b"><strong>The incumbent consultancies can&rsquo;t price this</strong><span>A three-week deployment does not fit a model built on twelve-month engagements and leveraged pyramids.</span></div>
+      </div>
+      <div class="dk-li">
+        <span class="dk-li-k">04</span>
+        <div class="dk-li-b"><strong>Horizontal tools stop at the workflow boundary</strong><span>Generic copilots do not learn a quoting process, a compliance regime, or a regional firm&rsquo;s economics. Someone has to go inside.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 07 GTM ============ -->
+  <section class="dk-slide">
+    <div class="dk-num"><em>VII</em><span class="d-eyebrow">Go-to-market</span></div>
+    <h2 class="dk-h">$1.8M of run-rate before the motion <i>starts.</i></h2>
+    <p class="dk-sub">
+      The first $1.8M is a demand signal, not a channel. This is what turns it into one &mdash;
+      and this is what the round funds.
+    </p>
+    <div class="dk-list">
+      <div class="dk-li">
+        <span class="dk-li-k">01</span>
+        <div class="dk-li-b"><strong>The Fitting as a paid front door</strong><span>A diagnostic that qualifies, generates revenue, and produces the spec. <span class="pl">Target: N fittings/month at $X, converting at Y% to deployment.</span></span></div>
+      </div>
+      <div class="dk-li">
+        <span class="dk-li-k">02</span>
+        <div class="dk-li-b"><strong>Founder-led content into inbound</strong><span>An existing audience across YouTube and LinkedIn, currently converting incidentally. <span class="pl">Attribute it, then instrument it.</span></span></div>
+      </div>
+      <div class="dk-li">
+        <span class="dk-li-k">03</span>
+        <div class="dk-li-b"><strong>Partner channel</strong><span>Powered-by-DAVID white label. Every partner who ships DAVID OS as their own is distribution we do not staff. <span class="pl">Partners signed to date: N.</span></span></div>
+      </div>
+      <div class="dk-li">
+        <span class="dk-li-k">04</span>
+        <div class="dk-li-b"><strong>Vertical concentration</strong><span>Pick the two industries where a deployment is most repeatable and go deep enough that the second build costs a fraction of the first. <span class="pl">Name the two.</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 08 TEAM ============ -->
+  <section class="dk-slide">
+    <div class="dk-num"><em>VIII</em><span class="d-eyebrow">Team</span></div>
+    <h2 class="dk-h">Operators who have <i>already</i> built the thing they are selling.</h2>
+    <div class="dk-grid dk-3">
+      <div class="dk-cell">
+        <h3>Brandon Doyle</h3>
+        <p class="pl">Founder. Previously founded Wallaroo Media. Add: exit or scale detail, years operating, the one line that makes a stranger trust the delivery claim.</p>
+      </div>
+      <div class="dk-cell">
+        <h3 class="pl">Co-founder</h3>
+        <p class="pl">Add name, role, and the credential that covers the gap the founder does not.</p>
+      </div>
+      <div class="dk-cell">
+        <h3 class="pl">Team</h3>
+        <p class="pl">Add headcount, engineering vs delivery split, and revenue per head &mdash; the last one is the argument for the multiple.</p>
+      </div>
+    </div>
+    <p class="dk-note">
+      Revenue per head is the single strongest number an applied-AI house can put in front of an
+      investor. If it is good, it belongs on the traction slide, not here.
+    </p>
+  </section>
+
+  <!-- ============ 09 THE ASK ============ -->
+  <section class="dk-slide">
+    <div class="dk-num"><em>IX</em><span class="d-eyebrow">The ask</span></div>
+    <h2 class="dk-h">$5M to turn a demand signal into a <span class="d-em">machine.</span></h2>
+    <div class="dk-figs">
+      <div>
+        <div class="dk-fig-v">$5M</div>
+        <div class="dk-fig-l">Raising</div>
+        <div class="dk-fig-n">Priced equity</div>
+      </div>
+      <div>
+        <div class="dk-fig-v pl">$40M</div>
+        <div class="dk-fig-l">Valuation</div>
+        <div class="dk-fig-n pl">Confirm pre vs post</div>
+      </div>
+      <div>
+        <div class="dk-fig-v pl">12.5%</div>
+        <div class="dk-fig-l">Dilution</div>
+        <div class="dk-fig-n">At $40M post</div>
+      </div>
+      <div>
+        <div class="dk-fig-v">22.2&times;</div>
+        <div class="dk-fig-l">Multiple on ARR run-rate</div>
+        <div class="dk-fig-n">$40M &divide; $1.8M</div>
+      </div>
+    </div>
+    <div class="dk-list">
+      <div class="dk-li">
+        <span class="dk-li-k">01</span>
+        <div class="dk-li-b"><strong>Productise DAVID OS</strong><span class="pl">Add allocation. The engineering spend that moves revenue from services to recurring is the highest-return line in this round.</span></div>
+      </div>
+      <div class="dk-li">
+        <span class="dk-li-k">02</span>
+        <div class="dk-li-b"><strong>Build the go-to-market motion</strong><span class="pl">Add allocation and the specific hires.</span></div>
+      </div>
+      <div class="dk-li">
+        <span class="dk-li-k">03</span>
+        <div class="dk-li-b"><strong>Delivery capacity</strong><span class="pl">Add allocation. Name the constraint this removes.</span></div>
+      </div>
+      <div class="dk-li">
+        <span class="dk-li-k">04</span>
+        <div class="dk-li-b"><strong>Runway</strong><span class="pl">Add months, and the milestone the round is meant to reach.</span></div>
+      </div>
+    </div>
+    <p class="dk-note">
+      Terms shown are the intended structure and are not an offer. Nothing on this page is a
+      solicitation; it is a description of a company, published so that a conversation can start
+      from facts rather than from a scheduling link.
+    </p>
+  </section>
+
+  <!-- ============ CLOSE ============ -->
+  <section class="dk-slide" style="min-height:88vh">
+    <div class="dk-num"><em>&mdash;</em><span class="d-eyebrow">Close</span></div>
+    <p class="dk-quote" style="max-width:22ch;font-size:clamp(28px,4.6vw,56px);line-height:1.16">
+      The mark on the marble is <span class="d-em" style="font-style:normal">permanent.</span>
+    </p>
+    <p class="dk-sub" style="margin-top:40px">
+      We chisel accordingly. The numbers behind this deck are public and update from source, so
+      you can check them before we speak and again after.
+    </p>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:44px">
+      <a class="d-cta" href="./live.html">See the live numbers</a>
+      <a class="d-cta" href="mailto:brandon@getdavid.ai">Start a conversation</a>
+    </div>
+    <p class="dk-note" style="margin-top:56px">
+      <span class="pl">Bronze, dotted-underlined text</span> marks a figure or claim that has not
+      been confirmed. Every one must be filled or removed before this URL is shared outside the
+      company.
+    </p>
+  </section>
+
+  <hr class="d-rule">
+  <footer style="padding:40px 0 64px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center">
+    <p class="d-caption">DAVID &middot; AI &mdash; Fin.</p>
+    <p class="d-caption">Foundation AI LLC d/b/a DAVID AI &middot; Provo, Utah &middot; MMXXVI</p>
+  </footer>
+
+</div>
+</body>
+</html>
