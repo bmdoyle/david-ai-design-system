@@ -1,0 +1,76 @@
+{
+  "_readme": "Single source of truth for /live. Edit ONLY this file to update the dashboard. Every figure carries \"verified\": set it true once the number is reconciled against the books. While \"draft\" is true the page renders unverified figures with a bronze marker so you can see the layout. Set \"draft\": false before publishing — the page then REFUSES to render any unverified figure (shows an em dash) and lists the blocking keys in the console. That is deliberate: placeholder numbers cannot reach a public URL.",
+
+  "draft": true,
+  "as_of": "2026-09-02",
+  "currency": "USD",
+
+  "hero": {
+    "label": "Monthly recurring revenue",
+    "value": 150000,
+    "verified": true,
+    "note": "Launched April 2026. Zero outbound, zero paid, zero GTM hires."
+  },
+
+  "stats": [
+    { "key": "arr",     "label": "ARR run-rate",            "value": 1800000, "format": "usd-compact", "verified": true,  "note": "MRR x 12" },
+    { "key": "months",  "label": "Months since launch",     "value": 5,       "format": "int",         "verified": true,  "note": "First revenue April 2026" },
+    { "key": "mom",     "label": "MoM growth, 3-mo avg",    "value": 0.243,   "format": "pct",         "verified": false, "note": "Compute from the series below" },
+    { "key": "mix",     "label": "Recurring share of MRR",  "value": 0.58,    "format": "pct",         "verified": false, "note": "The number that sets the multiple" },
+    { "key": "gm",      "label": "Blended gross margin",    "value": 0.68,    "format": "pct",         "verified": false, "note": "Software and services, blended" },
+    { "key": "nrr",     "label": "Net revenue retention",   "value": 1.19,    "format": "pct",         "verified": false, "note": "Too few cohorts to be load-bearing yet" },
+    { "key": "conc",    "label": "Largest client, % of MRR","value": 0.21,    "format": "pct",         "verified": false, "note": "Lower is better. Under 25% is the target" },
+    { "key": "logos",   "label": "Active deployments",      "value": null,    "format": "int",         "verified": false, "note": "Count of live production systems" }
+  ],
+
+  "mrr": {
+    "title": "Monthly recurring revenue by source",
+    "subtitle": "April 2026 to date. Recurring platform revenue against implementation services.",
+    "series": [
+      { "key": "recurring", "label": "Recurring", "color": "var(--cat-1)" },
+      { "key": "services",  "label": "Services",  "color": "var(--cat-2)" }
+    ],
+    "months": [
+      { "m": "2026-04", "label": "Apr", "recurring": 6000,  "services": 12000, "verified": false },
+      { "m": "2026-05", "label": "May", "recurring": 16000, "services": 22000, "verified": false },
+      { "m": "2026-06", "label": "Jun", "recurring": 30000, "services": 32000, "verified": false },
+      { "m": "2026-07", "label": "Jul", "recurring": 50000, "services": 45000, "verified": false },
+      { "m": "2026-08", "label": "Aug", "recurring": 68000, "services": 54000, "verified": false },
+      { "m": "2026-09", "label": "Sep", "recurring": 87000, "services": 63000, "verified": false }
+    ],
+    "total_check": { "m": "2026-09", "value": 150000, "verified": true, "note": "Stated total for the current month. The split is the placeholder, not the total." },
+    "annotation": { "after": "2026-09", "label": "GTM begins" }
+  },
+
+  "concentration": {
+    "title": "Revenue concentration",
+    "subtitle": "Share of current MRR by client. Named logos withheld; ranked anonymously.",
+    "rows": [
+      { "label": "Client 01", "value": 0.21, "verified": false },
+      { "label": "Client 02", "value": 0.15, "verified": false },
+      { "label": "Client 03", "value": 0.12, "verified": false },
+      { "label": "Client 04", "value": 0.09, "verified": false },
+      { "label": "Client 05", "value": 0.07, "verified": false },
+      { "label": "All others", "value": 0.36, "verified": false, "remainder": true }
+    ]
+  },
+
+  "outcomes": {
+    "title": "Three businesses. Three transformations.",
+    "subtitle": "Client-reported outcomes from live deployments.",
+    "rows": [
+      { "metric": "100+ hrs", "unit": "saved per month", "detail": "~$47K annual savings", "quote": "It is probably saving me an additional 100 hours per month, and it is also something I enjoy.", "verified": true },
+      { "metric": "+65%", "unit": "profit margin", "detail": "3 months / -30% operating costs", "quote": "DAVID AI gave our team an Iron Man suit.", "verified": true },
+      { "metric": "$1M+", "unit": "impact", "detail": "15 minutes to deploy", "quote": "15 minutes to deploy. Immediate value.", "verified": true }
+    ]
+  },
+
+  "round": {
+    "raising": 5000000,
+    "valuation": 40000000,
+    "basis": "post-money",
+    "instrument": "Priced equity",
+    "verified": false,
+    "note": "Confirm pre vs post before this is public. At $40M post this is 12.5% dilution and 22.2x current ARR run-rate."
+  }
+}

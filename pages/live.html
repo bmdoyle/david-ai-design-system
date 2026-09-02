@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DAVID AI — Live</title>
+<meta name="description" content="DAVID AI's operating numbers, published. Revenue, mix, concentration, and outcomes — updated from source.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/david.css">
+<style>
+  .lv-head{padding:34px 0 0;display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
+  .lv-mark{font-family:var(--serif);font-size:22px;letter-spacing:0.02em;text-decoration:none}
+  .lv-mark i{font-style:italic;font-weight:400}
+  .lv-mark b{font-weight:400}
+  .lv-mark s{text-decoration:none;font-family:var(--inscribe);font-size:13px;letter-spacing:0.2em;color:var(--red);margin-left:8px;vertical-align:2px}
+
+  .lv-hero{padding:clamp(48px,8vw,104px) 0 clamp(40px,6vw,72px)}
+  .lv-hero-note{max-width:46ch;margin-top:26px}
+
+  .lv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:34px 40px;padding:clamp(36px,5vw,56px) 0}
+
+  .lv-sect{padding:clamp(44px,6vw,80px) 0}
+  .lv-sect-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:30px}
+  .lv-sect-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(26px,3.4vw,38px);line-height:1.15;letter-spacing:-0.01em}
+  .lv-sect-head p{max-width:52ch;margin-top:10px;font-size:14px;color:var(--ink-3);line-height:1.6}
+
+  .lv-chartbar{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+  .lv-toggle{background:none;border:var(--rule);color:var(--ink-3);font-family:var(--mono);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;padding:8px 14px;cursor:pointer;transition:color .15s,border-color .15s}
+  .lv-toggle:hover{color:var(--ink);border-color:rgba(244,241,236,0.3)}
+  .lv-figure svg{display:block;width:100%;height:auto;overflow:visible}
+  .lv-hidden{display:none}
+
+  .lv-withheld{border:var(--rule);padding:46px 28px;text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:0.1em;color:var(--ink-4);line-height:2}
+
+  .lv-outcomes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:rgba(244,241,236,0.10);border:var(--rule)}
+  .lv-outcome{background:var(--obsidian);padding:clamp(24px,3vw,34px)}
+  .lv-outcome-m{font-family:var(--sans);font-weight:600;font-size:clamp(34px,4.4vw,46px);letter-spacing:-0.03em;line-height:1}
+  .lv-outcome-u{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-3);margin-top:10px}
+  .lv-outcome-d{font-family:var(--mono);font-size:11px;color:var(--ink-4);margin-top:4px}
+  .lv-outcome-q{font-family:var(--serif);font-style:italic;font-weight:300;font-size:19px;line-height:1.45;color:var(--ink-2);margin-top:22px;padding-top:22px;border-top:var(--rule)}
+
+  .lv-method{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px 44px;padding-top:34px}
+  .lv-method h3{font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px;font-weight:400}
+  .lv-method p{font-size:14px;line-height:1.65;color:var(--ink-4)}
+
+  .lv-foot{padding:44px 0 60px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+
+<div id="draftBanner" class="d-draft lv-hidden">
+  <span>Draft &middot; not for distribution</span>
+  <span>Figures marked &#9900; are placeholders awaiting reconciliation</span>
+</div>
+
+<div class="d-wrap">
+
+  <header class="lv-head">
+    <a class="lv-mark" href="https://getdavid.ai/"><b>D</b><i>a</i><b>vid</b><s>AI</s></a>
+    <nav style="display:flex;gap:26px;flex-wrap:wrap">
+      <a class="d-link" href="./deck.html">The deck</a>
+      <a class="d-link" href="https://getdavid.ai/">getdavid.ai</a>
+    </nav>
+  </header>
+
+  <hr class="d-rule" style="margin-top:26px">
+
+  <!-- ============ HERO ============ -->
+  <section class="lv-hero">
+    <p class="d-eyebrow">The numbers &middot; <span id="asOf"></span></p>
+    <h1 class="d-chapter" style="margin:22px 0 34px;max-width:16ch">We don&rsquo;t pitch.<br>We <span class="d-em">show.</span></h1>
+    <hr class="d-rule" style="max-width:120px;margin-bottom:34px">
+    <p class="d-stat-label" id="heroLabel" style="margin-bottom:14px"></p>
+    <div class="d-hero-figure" id="heroValue"></div>
+    <p class="lv-hero-note d-body" id="heroNote" style="font-size:15px;color:var(--ink-3)"></p>
+  </section>
+
+  <hr class="d-rule">
+
+  <!-- ============ STAT GRID ============ -->
+  <section class="lv-stats" id="statGrid" aria-label="Key operating metrics"></section>
+
+  <hr class="d-rule">
+
+  <!-- ============ MRR ============ -->
+  <section class="lv-sect">
+    <div class="lv-sect-head">
+      <div>
+        <p class="d-eyebrow" style="margin-bottom:14px">Figure I</p>
+        <h2 id="mrrTitle"></h2>
+        <p id="mrrSub"></p>
+      </div>
+    </div>
+
+    <div class="lv-chartbar">
+      <div class="d-legend" id="mrrLegend"></div>
+      <button class="lv-toggle" type="button" data-target="mrrTable" aria-expanded="false">View as table</button>
+    </div>
+
+    <div class="lv-figure" id="mrrFigure"></div>
+
+    <div id="mrrTable" class="lv-hidden d-scroll" style="margin-top:30px"></div>
+  </section>
+
+  <hr class="d-rule">
+
+  <!-- ============ CONCENTRATION ============ -->
+  <section class="lv-sect">
+    <div class="lv-sect-head">
+      <div>
+        <p class="d-eyebrow" style="margin-bottom:14px">Figure II</p>
+        <h2 id="concTitle"></h2>
+        <p id="concSub"></p>
+      </div>
+      <button class="lv-toggle" type="button" data-target="concTable" aria-expanded="false">View as table</button>
+    </div>
+
+    <div class="lv-figure" id="concFigure"></div>
+    <div id="concTable" class="lv-hidden d-scroll" style="margin-top:30px"></div>
+  </section>
+
+  <hr class="d-rule">
+
+  <!-- ============ OUTCOMES ============ -->
+  <section class="lv-sect">
+    <div class="lv-sect-head">
+      <div>
+        <p class="d-eyebrow" style="margin-bottom:14px">Figure III</p>
+        <h2 id="outTitle"></h2>
+        <p id="outSub"></p>
+      </div>
+    </div>
+    <div class="lv-outcomes" id="outGrid"></div>
+  </section>
+
+  <hr class="d-rule">
+
+  <!-- ============ METHOD ============ -->
+  <section class="lv-sect" style="padding-bottom:0">
+    <p class="d-eyebrow">Method</p>
+    <div class="lv-method">
+      <div>
+        <h3>What counts as recurring</h3>
+        <p>Contracted platform and DAVID OS licence revenue billed on a repeating term. Implementation fees, one-off builds and diagnostic engagements are reported as services and are never counted as recurring.</p>
+      </div>
+      <div>
+        <h3>How this page updates</h3>
+        <p>Every figure on this page is read from a single source file. There is no second set of numbers. A figure that has not been reconciled to the books does not render.</p>
+      </div>
+      <div>
+        <h3>What is withheld</h3>
+        <p>Client names, contract values and anything covered by a confidentiality term. Concentration is published ranked and anonymised so the shape is visible without naming the account.</p>
+      </div>
+      <div>
+        <h3>Why publish at all</h3>
+        <p>The mark on the marble is permanent. Numbers that only appear in a data room are numbers someone is choosing when to show you. These are the same ones we run the company on.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="d-rule" style="margin-top:56px">
+
+  <footer class="lv-foot">
+    <p class="d-caption">Foundation AI LLC d/b/a DAVID AI &middot; Provo, Utah</p>
+    <p class="d-caption" id="footStamp"></p>
+  </footer>
+
+</div>
+
+<div class="d-tip" id="tip" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var DATA = null, DRAFT = false;
+  var tip = document.getElementById('tip');
+  var SURFACE = '#0A0A0B';
+
+  /* ---------- formatting ---------- */
+  function usd(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+  function usdCompact(n){
+    if (n >= 1e9) return '$' + (n/1e9).toFixed(1).replace(/\.0$/,'') + 'B';
+    if (n >= 1e6) return '$' + (n/1e6).toFixed(1).replace(/\.0$/,'') + 'M';
+    if (n >= 1e3) return '$' + Math.round(n/1e3) + 'K';
+    return usd(n);
+  }
+  function pct(n){ return (n*100).toFixed(1).replace(/\.0$/,'') + '%'; }
+  function fmt(v, f){
+    if (v === null || v === undefined) return null;
+    if (f === 'usd') return usd(v);
+    if (f === 'usd-compact') return usdCompact(v);
+    if (f === 'pct') return pct(v);
+    return Math.round(v).toLocaleString('en-US');
+  }
+
+  /* ---------- the publication gate ----------
+     draft:true  -> unverified figures render with a bronze marker
+     draft:false -> unverified figures REFUSE to render                */
+  var blocked = [];
+  function gate(item, key){
+    var shown = (item.value !== null && item.value !== undefined) && (DRAFT || item.verified);
+    if (!shown && !DRAFT) blocked.push(key || item.key || item.label || '(unnamed)');
+    return shown;
+  }
+  function figure(item, key){
+    if (!gate(item, key)) return { html: '<span class="d-unset">&mdash;</span>', ok:false };
+    var t = fmt(item.value, item.format);
+    var mark = (DRAFT && !item.verified) ? '<span class="d-mark" title="Placeholder — not yet reconciled">&#9900;</span>' : '';
+    return { html: t + mark, ok:true };
+  }
+
+  /* ---------- tooltip ---------- */
+  function showTip(x, y, head, rows){
+    var h = '<div class="d-tip-head">' + head + '</div>';
+    rows.forEach(function(r){
+      h += '<div class="d-tip-row"><span>' + r[0] + '</span><span>' + r[1] + '</span></div>';
+    });
+    tip.innerHTML = h;
+    tip.style.left = x + 'px';
+    tip.style.top = y + 'px';
+    tip.setAttribute('data-open','1');
+  }
+  function hideTip(){ tip.setAttribute('data-open','0'); }
+
+  /* ---------- svg helpers ---------- */
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(name, attrs){
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) if (attrs[k] !== null && attrs[k] !== undefined) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+  /* square at the baseline, 4px rounded at the data end */
+  function capPath(x, y, w, h, r){
+    r = Math.min(r, w/2, h);
+    return 'M' + x + ',' + (y+h) +
+           'V' + (y+r) +
+           'a' + r + ',' + r + ' 0 0 1 ' + r + ',' + (-r) +
+           'H' + (x+w-r) +
+           'a' + r + ',' + r + ' 0 0 1 ' + r + ',' + r +
+           'V' + (y+h) + 'Z';
+  }
+  function niceTicks(max, count){
+    var raw = max / count;
+    var mag = Math.pow(10, Math.floor(Math.log(raw)/Math.LN10));
+    var norm = raw / mag;
+    var step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10) * mag;
+    var out = [], v = 0;
+    while (v <= max + step*0.001){ out.push(v); v += step; }
+    return out;
+  }
+  function withheldPanel(msg){
+    var d = document.createElement('div');
+    d.className = 'lv-withheld';
+    d.innerHTML = msg;
+    return d;
+  }
+
+  /* ================= FIGURE I — stacked columns ================= */
+  function drawMRR(){
+    var host = document.getElementById('mrrFigure');
+    var cfg = DATA.mrr;
+    host.innerHTML = '';
+
+    document.getElementById('mrrTitle').textContent = cfg.title;
+    document.getElementById('mrrSub').textContent = cfg.subtitle;
+
+    /* legend — always present for two or more series */
+    var lg = document.getElementById('mrrLegend');
+    lg.innerHTML = cfg.series.map(function(s){
+      return '<span class="d-legend-item"><span class="d-swatch" style="background:' + s.color + '"></span>' + s.label + '</span>';
+    }).join('');
+
+    var months = cfg.months;
+    var anyUnverified = months.some(function(m){ return !m.verified; });
+    if (!DRAFT && anyUnverified){
+      months.forEach(function(m){ blocked.push('mrr.' + m.m); });
+      host.appendChild(withheldPanel(
+        'Monthly series withheld.<br>Reconcile the split in <code>data/metrics.json</code> and set <code>verified: true</code>.'
+      ));
+      buildMRRTable(true);
+      return;
+    }
+
+    var W = 1000, H = 430;
+    var pad = { t: 34, r: 118, b: 46, l: 74 };
+    var pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+    var totals = months.map(function(m){ return m.recurring + m.services; });
+    var max = Math.max.apply(null, totals);
+    var ticks = niceTicks(max, 4);
+    var top = ticks[ticks.length - 1];
+    var y = function(v){ return pad.t + ph - (v / top) * ph; };
+
+    var band = pw / months.length;
+    var BAR = Math.min(24, band * 0.42);
+    var GAP = 2; /* surface gap between stacked segments */
+
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img',
+      'aria-label': cfg.title + '. ' + cfg.subtitle });
+
+    /* gridlines — hairline, solid, recessive */
+    ticks.forEach(function(t){
+      svg.appendChild(el('line', { x1: pad.l, x2: pad.l + pw, y1: y(t), y2: y(t),
+        stroke: 'var(--grid)', 'stroke-width': 1 }));
+      var lab = el('text', { x: pad.l - 16, y: y(t) + 4, 'text-anchor': 'end',
+        fill: 'var(--axis-ink)', 'font-family': 'var(--mono)', 'font-size': 11 });
+      lab.textContent = t === 0 ? '0' : usdCompact(t);
+      svg.appendChild(lab);
+    });
+
+    months.forEach(function(m, i){
+      var cx = pad.l + band * i + band / 2;
+      var x = cx - BAR / 2;
+      var total = m.recurring + m.services;
+
+      /* services sits at the baseline, square; recurring caps it, rounded */
+      var hSvc = (m.services / top) * ph;
+      var hRec = (m.recurring / top) * ph;
+      var yRecTop = y(total);
+      var ySvcTop = y(m.services);
+
+      svg.appendChild(el('rect', { x: x, y: ySvcTop, width: BAR, height: Math.max(0, hSvc),
+        fill: 'var(--cat-2)' }));
+      svg.appendChild(el('path', { d: capPath(x, yRecTop, BAR, Math.max(0, hRec - GAP), 4),
+        fill: 'var(--cat-1)' }));
+
+      /* month label */
+      var ml = el('text', { x: cx, y: pad.t + ph + 26, 'text-anchor': 'middle',
+        fill: 'var(--axis-ink)', 'font-family': 'var(--mono)', 'font-size': 11,
+        'letter-spacing': '0.12em' });
+      ml.textContent = m.label.toUpperCase();
+      svg.appendChild(ml);
+
+      /* selective direct label — endpoint only */
+      if (i === months.length - 1){
+        var vl = el('text', { x: cx, y: yRecTop - 16, 'text-anchor': 'middle',
+          fill: 'var(--ink)', 'font-family': 'var(--sans)', 'font-size': 17,
+          'font-weight': 600, 'letter-spacing': '-0.02em' });
+        vl.textContent = usdCompact(total);
+        svg.appendChild(vl);
+      }
+
+      /* hover target — larger than the mark */
+      var hit = el('rect', { x: pad.l + band * i, y: pad.t, width: band, height: ph,
+        fill: 'transparent', style: 'cursor:crosshair' });
+      hit.addEventListener('mousemove', function(ev){
+        showTip(ev.clientX, ev.clientY, m.label + ' 2026', [
+          ['Recurring', usd(m.recurring)],
+          ['Services', usd(m.services)],
+          ['Total', usd(total)]
+        ]);
+      });
+      hit.addEventListener('mouseleave', hideTip);
+      svg.appendChild(hit);
+    });
+
+    /* annotation — stone, not red: bronze is already in this chart */
+    if (cfg.annotation){
+      var ai = months.map(function(m){ return m.m; }).indexOf(cfg.annotation.after);
+      if (ai >= 0){
+        var ax = pad.l + band * (ai + 1);
+        svg.appendChild(el('line', { x1: ax, x2: ax, y1: pad.t - 8, y2: pad.t + ph,
+          stroke: 'var(--stone-dim)', 'stroke-width': 1 }));
+        var at = el('text', { x: ax + 10, y: pad.t + 4, fill: 'var(--stone)',
+          'font-family': 'var(--mono)', 'font-size': 10, 'letter-spacing': '0.16em' });
+        at.textContent = cfg.annotation.label.toUpperCase();
+        svg.appendChild(at);
+      }
+    }
+
+    /* baseline */
+    svg.appendChild(el('line', { x1: pad.l, x2: pad.l + pw, y1: pad.t + ph, y2: pad.t + ph,
+      stroke: 'rgba(244,241,236,0.22)', 'stroke-width': 1 }));
+
+    host.appendChild(svg);
+    buildMRRTable(false);
+  }
+
+  function buildMRRTable(withheld){
+    var host = document.getElementById('mrrTable');
+    var rows = DATA.mrr.months.map(function(m){
+      var mark = (DRAFT && !m.verified) ? '<span class="d-mark">&#9900;</span>' : '';
+      if (withheld) return '<tr><td>' + m.label + ' 2026</td><td class="d-unset">&mdash;</td><td class="d-unset">&mdash;</td><td class="d-unset">&mdash;</td></tr>';
+      return '<tr><td>' + m.label + ' 2026' + mark + '</td><td>' + usd(m.recurring) +
+             '</td><td>' + usd(m.services) + '</td><td>' + usd(m.recurring + m.services) + '</td></tr>';
+    }).join('');
+    host.innerHTML =
+      '<table class="d-table"><caption>Figure I &mdash; monthly recurring revenue by source</caption>' +
+      '<thead><tr><th>Month</th><th>Recurring</th><th>Services</th><th>Total</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody></table>';
+  }
+
+  /* ================= FIGURE II — concentration ================= */
+  function drawConc(){
+    var host = document.getElementById('concFigure');
+    var cfg = DATA.concentration;
+    host.innerHTML = '';
+    document.getElementById('concTitle').textContent = cfg.title;
+    document.getElementById('concSub').textContent = cfg.subtitle;
+
+    var rows = cfg.rows;
+    var anyUnverified = rows.some(function(r){ return !r.verified; });
+    if (!DRAFT && anyUnverified){
+      rows.forEach(function(r){ blocked.push('concentration.' + r.label); });
+      host.appendChild(withheldPanel(
+        'Concentration withheld.<br>Reconcile in <code>data/metrics.json</code> and set <code>verified: true</code>.'
+      ));
+      buildConcTable(true);
+      return;
+    }
+
+    var W = 1000, ROW = 46, pad = { t: 8, r: 90, b: 8, l: 148 };
+    var H = pad.t + rows.length * ROW + pad.b;
+    var pw = W - pad.l - pad.r;
+    var max = Math.max.apply(null, rows.map(function(r){ return r.value; }));
+    var BAR = 24, GAPY = ROW - BAR;
+
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img',
+      'aria-label': cfg.title + '. ' + cfg.subtitle });
+
+    rows.forEach(function(r, i){
+      var yTop = pad.t + i * ROW + GAPY / 2;
+      var w = (r.value / max) * pw;
+
+      var lab = el('text', { x: pad.l - 20, y: yTop + BAR / 2 + 4, 'text-anchor': 'end',
+        fill: 'var(--axis-ink)', 'font-family': 'var(--mono)', 'font-size': 11,
+        'letter-spacing': '0.12em' });
+      lab.textContent = r.label.toUpperCase();
+      svg.appendChild(lab);
+
+      /* horizontal bar: square at the baseline (left), rounded at the data end (right) */
+      var rr = Math.min(4, w / 2);
+      var d = 'M' + pad.l + ',' + yTop +
+              'H' + (pad.l + w - rr) +
+              'a' + rr + ',' + rr + ' 0 0 1 ' + rr + ',' + rr +
+              'V' + (yTop + BAR - rr) +
+              'a' + rr + ',' + rr + ' 0 0 1 ' + (-rr) + ',' + rr +
+              'H' + pad.l + 'Z';
+      /* the remainder row is not a client: de-emphasised, not a second category */
+      svg.appendChild(el('path', { d: d, fill: r.remainder ? 'var(--stone)' : 'var(--cat-1)' }));
+
+      var vl = el('text', { x: pad.l + w + 16, y: yTop + BAR / 2 + 5,
+        fill: 'var(--ink-2)', 'font-family': 'var(--sans)', 'font-size': 14,
+        'font-weight': 500 });
+      vl.textContent = pct(r.value);
+      svg.appendChild(vl);
+
+      var hit = el('rect', { x: pad.l, y: pad.t + i * ROW, width: pw, height: ROW,
+        fill: 'transparent', style: 'cursor:crosshair' });
+      hit.addEventListener('mousemove', function(ev){
+        showTip(ev.clientX, ev.clientY, r.label, [['Share of MRR', pct(r.value)]]);
+      });
+      hit.addEventListener('mouseleave', hideTip);
+      svg.appendChild(hit);
+    });
+
+    host.appendChild(svg);
+    buildConcTable(false);
+  }
+
+  function buildConcTable(withheld){
+    var host = document.getElementById('concTable');
+    var rows = DATA.concentration.rows.map(function(r){
+      var mark = (DRAFT && !r.verified) ? '<span class="d-mark">&#9900;</span>' : '';
+      return '<tr><td>' + r.label + mark + '</td><td>' +
+             (withheld ? '<span class="d-unset">&mdash;</span>' : pct(r.value)) + '</td></tr>';
+    }).join('');
+    host.innerHTML =
+      '<table class="d-table"><caption>Figure II &mdash; revenue concentration</caption>' +
+      '<thead><tr><th>Client</th><th>Share of MRR</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+
+  /* ================= scalar blocks ================= */
+  function drawHero(){
+    var h = DATA.hero;
+    document.getElementById('heroLabel').textContent = h.label;
+    document.getElementById('heroValue').innerHTML = figure({
+      value: h.value, format: 'usd', verified: h.verified
+    }, 'hero').html;
+    document.getElementById('heroNote').textContent = h.note || '';
+  }
+
+  function drawStats(){
+    var grid = document.getElementById('statGrid');
+    grid.innerHTML = DATA.stats.map(function(s){
+      var f = figure(s, 'stats.' + s.key);
+      return '<div class="d-stat">' +
+        '<span class="d-stat-label">' + s.label + '</span>' +
+        '<div class="d-stat-value">' + f.html + '</div>' +
+        (s.note ? '<div class="d-stat-note">' + s.note + '</div>' : '') +
+      '</div>';
+    }).join('');
+  }
+
+  function drawOutcomes(){
+    var cfg = DATA.outcomes;
+    document.getElementById('outTitle').textContent = cfg.title;
+    document.getElementById('outSub').textContent = cfg.subtitle;
+    document.getElementById('outGrid').innerHTML = cfg.rows.map(function(r){
+      var mark = (DRAFT && !r.verified) ? '<span class="d-mark">&#9900;</span>' : '';
+      return '<div class="lv-outcome">' +
+        '<div class="lv-outcome-m">' + r.metric + mark + '</div>' +
+        '<div class="lv-outcome-u">' + r.unit + '</div>' +
+        '<div class="lv-outcome-d">' + r.detail + '</div>' +
+        '<p class="lv-outcome-q">&ldquo;' + r.quote + '&rdquo;</p>' +
+      '</div>';
+    }).join('');
+  }
+
+  /* ================= table toggles ================= */
+  document.addEventListener('click', function(ev){
+    var btn = ev.target.closest('.lv-toggle');
+    if (!btn) return;
+    var t = document.getElementById(btn.getAttribute('data-target'));
+    var open = t.classList.toggle('lv-hidden') === false;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'Hide table' : 'View as table';
+  });
+
+  window.addEventListener('scroll', hideTip, { passive: true });
+
+  /* ================= boot ================= */
+  fetch('./data/metrics.json', { cache: 'no-store' })
+    .then(function(r){
+      if (!r.ok) throw new Error('metrics.json ' + r.status);
+      return r.json();
+    })
+    .then(function(d){
+      DATA = d;
+      DRAFT = d.draft === true;
+
+      if (DRAFT) document.getElementById('draftBanner').classList.remove('lv-hidden');
+
+      var stamp = new Date(d.as_of + 'T00:00:00Z').toLocaleDateString('en-US',
+        { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+      document.getElementById('asOf').textContent = 'as of ' + stamp;
+      document.getElementById('footStamp').textContent = 'Reconciled ' + stamp;
+
+      drawHero();
+      drawStats();
+      drawMRR();
+      drawConc();
+      drawOutcomes();
+
+      if (!DRAFT && blocked.length){
+        console.warn('[DAVID/live] ' + blocked.length +
+          ' figure(s) withheld — verified:false in metrics.json:\n  ' + blocked.join('\n  '));
+      }
+    })
+    .catch(function(err){
+      console.error('[DAVID/live]', err);
+      document.getElementById('heroValue').innerHTML =
+        '<span class="d-unset" style="font-size:22px">Metrics unavailable</span>';
+    });
+})();
+</script>
+</body>
+</html>

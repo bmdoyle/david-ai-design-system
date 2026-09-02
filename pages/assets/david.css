@@ -1,0 +1,163 @@
+/* ============================================================
+   DAVID AI — shared brand primitives
+   Derived from: DAVID AI Brand Guide, Volume I (2026)
+   60 / 30 / 10 — Obsidian canvas, Carrara type, Florentine accent
+   ============================================================ */
+
+:root{
+  /* ---- Palette (Brand Guide §05) ---- */
+  --obsidian:#0A0A0B;
+  --obsidian-2:#121214;
+  --obsidian-3:#1A1A1D;
+  --carrara:#F4F1EC;
+  --carrara-dim:#D8D3CA;
+  --stone:#8B8680;
+  --stone-dim:#5A5751;
+  --red:#C8102E;
+  --red-deep:#8E0A1F;
+  --bronze:#A67C52;
+
+  /* ---- Type (Brand Guide §06) ---- */
+  --serif:"Cormorant Garamond","EB Garamond",Georgia,serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --inscribe:"Cinzel","Cormorant Garamond",serif;
+
+  /* ---- Rules ---- */
+  --rule:1px solid rgba(244,241,236,0.10);
+  --rule-strong:1px solid rgba(244,241,236,0.22);
+
+  /* ---- Chart tokens ----
+     Categorical: two slots, fixed order, never cycled.
+     Slot 1 = recurring (the marble — the thing the chisel reveals)
+     Slot 2 = services (the patina)
+     Validated on --obsidian: CVD dE 34.2 (deutan) / 34.6 (tritan),
+     normal-vision dE 34.8, contrast >= 3:1 on both. */
+  --cat-1:#F4F1EC;
+  --cat-2:#A67C52;
+  --chart-surface:#0A0A0B;
+  --grid:rgba(244,241,236,0.09);
+  --axis-ink:#8B8680;
+
+  --ink:var(--carrara);
+  --ink-2:var(--carrara-dim);
+  --ink-3:var(--stone);
+  --ink-4:var(--stone-dim);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{-webkit-text-size-adjust:100%}
+
+body{
+  background:var(--obsidian);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.6;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* ---------- Type scale (Brand Guide §06) ---------- */
+.d-display{font-family:var(--serif);font-weight:300;font-size:clamp(44px,7vw,88px);line-height:1.0;letter-spacing:-0.02em}
+.d-chapter{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(32px,5vw,64px);line-height:1.05;letter-spacing:-0.01em}
+.d-section{font-family:var(--inscribe);font-weight:600;font-size:clamp(16px,2vw,22px);letter-spacing:0.28em;text-transform:uppercase}
+.d-subhead{font-family:var(--sans);font-weight:600;font-size:clamp(19px,2.4vw,24px);line-height:1.3;letter-spacing:-0.01em}
+.d-lead{font-family:var(--sans);font-weight:500;font-size:18px;line-height:1.5}
+.d-eyebrow{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink-3)}
+.d-caption{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink-4)}
+.d-body{font-size:16px;line-height:1.6;color:var(--ink-2)}
+.d-mono{font-family:var(--mono);font-size:13px;letter-spacing:0.02em}
+
+.d-em{color:var(--red)}                 /* one drop. the eye lands once. */
+.d-italic{font-family:var(--serif);font-style:italic;font-weight:300}
+
+/* ---------- Layout ---------- */
+.d-wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.d-rule{border:0;border-top:1px solid rgba(244,241,236,0.10)}
+.d-rule-strong{border:0;border-top:1px solid rgba(244,241,236,0.22)}
+
+.d-panel{
+  background:var(--obsidian-2);
+  border:var(--rule);
+  padding:clamp(20px,3vw,32px);
+}
+
+/* ---------- Figures (dataviz: stat tile contract) ---------- */
+.d-hero-figure{
+  font-family:var(--sans);
+  font-weight:600;
+  font-size:clamp(52px,9vw,104px);
+  line-height:0.95;
+  letter-spacing:-0.04em;
+  font-variant-numeric:proportional-nums;
+}
+.d-stat{border-top:var(--rule);padding:18px 0 0}
+.d-stat-label{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:10px}
+.d-stat-value{font-family:var(--sans);font-weight:600;font-size:clamp(24px,3.2vw,32px);letter-spacing:-0.025em;line-height:1.1;font-variant-numeric:proportional-nums}
+.d-stat-note{font-family:var(--mono);font-size:11px;letter-spacing:0.04em;color:var(--ink-4);margin-top:8px;text-transform:none}
+
+/* Unverified marker — the ring on an unset stone */
+.d-unset{color:var(--ink-4)}
+.d-mark{
+  font-family:var(--mono);font-size:0.62em;vertical-align:0.35em;
+  color:var(--bronze);margin-left:0.28em;letter-spacing:0;
+}
+
+/* ---------- Draft banner ---------- */
+.d-draft{
+  position:sticky;top:0;z-index:60;
+  background:var(--red-deep);color:var(--carrara);
+  font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;
+  padding:9px clamp(20px,5vw,56px);
+  display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+}
+
+/* ---------- Legend & table (accessibility floor) ---------- */
+.d-legend{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.d-legend-item{display:inline-flex;gap:9px;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-3)}
+.d-swatch{width:11px;height:11px;border-radius:2px;flex:none}
+
+.d-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px}
+.d-table caption{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-4);padding-bottom:14px}
+.d-table th,.d-table td{text-align:right;padding:9px 12px;border-bottom:var(--rule);white-space:nowrap}
+.d-table th:first-child,.d-table td:first-child{text-align:left;padding-left:0}
+.d-table th{color:var(--ink-3);font-weight:400;letter-spacing:0.12em;text-transform:uppercase;font-size:10px}
+.d-table td{color:var(--ink-2)}
+
+.d-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* ---------- Tooltip ---------- */
+.d-tip{
+  position:fixed;z-index:80;pointer-events:none;opacity:0;
+  transform:translate(-50%,-115%);transition:opacity .12s ease;
+  background:var(--obsidian-3);border:var(--rule-strong);
+  padding:11px 13px;min-width:172px;
+  font-family:var(--mono);font-size:11px;line-height:1.7;color:var(--ink-2);
+  box-shadow:0 12px 32px rgba(0,0,0,0.6);
+}
+.d-tip[data-open="1"]{opacity:1}
+.d-tip-head{color:var(--ink);letter-spacing:0.14em;text-transform:uppercase;font-size:10px;padding-bottom:7px;margin-bottom:7px;border-bottom:var(--rule)}
+.d-tip-row{display:flex;justify-content:space-between;gap:18px}
+.d-tip-row span:last-child{color:var(--ink)}
+
+/* ---------- Links & buttons ---------- */
+a{color:inherit}
+.d-link{
+  font-family:var(--mono);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--ink-3);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px;
+  transition:color .15s ease,border-color .15s ease;
+}
+.d-link:hover{color:var(--ink);border-bottom-color:var(--red)}
+
+.d-cta{
+  display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:0.18em;
+  text-transform:uppercase;text-decoration:none;color:var(--carrara);
+  border:1px solid rgba(244,241,236,0.28);padding:14px 26px;
+  transition:background .18s ease,border-color .18s ease;
+}
+.d-cta:hover{background:var(--red);border-color:var(--red)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
